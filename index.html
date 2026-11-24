@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+<title>Termos e Privacidade do Ponkan</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: página única com três vistas (#inicio, #termos, #privacidade). Texto de documento
+   em coluna de 68ch, índice fixo à esquerda no desktop. Paleta da tangerina ponkan sobre um
+   neutro esverdeado: laranja só para comando, número e link; verde só para "qualquer membro". */
+:root {
+  --bg: #F5F7F3;
+  --surface: #FFFFFF;
+  --surface-2: #EBF0EA;
+  --fg: #17201B;
+  --muted: #56635B;
+  --line: #D3DCD3;
+  --accent: #B84508;
+  --leaf: #2A7A4B;
+  --mark-bg: #FFEDBD;
+  --mark-fg: #5C3B00;
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0E1512;
+    --surface: #141D18;
+    --surface-2: #1B2620;
+    --fg: #E6EDE8;
+    --muted: #9AA9A0;
+    --line: #2A3830;
+    --accent: #FF8A3D;
+    --leaf: #5BC48A;
+    --mark-bg: #4A3A12;
+    --mark-fg: #FFD98A;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0E1512;
+  --surface: #141D18;
+  --surface-2: #1B2620;
+  --fg: #E6EDE8;
+  --muted: #9AA9A0;
+  --line: #2A3830;
+  --accent: #FF8A3D;
+  --leaf: #5BC48A;
+  --mark-bg: #4A3A12;
+  --mark-fg: #FFD98A;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 400 16px/1.65 var(--font-body);
+  padding-block: 0 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 1040px; margin-inline: auto; }
+a { color: var(--accent); text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Cabeçalho */
+.top {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 8px 24px; padding-block: 14px; border-bottom: 1px solid var(--line);
+}
+.brand { display: flex; align-items: center; gap: 10px; color: var(--fg); text-decoration: none; min-height: 44px; }
+.brand svg { width: 28px; height: 28px; color: var(--accent); flex: none; }
+.brand b { font: 700 1.25rem/1 var(--font-display); letter-spacing: -0.01em; }
+.brand small { color: var(--muted); font-size: 0.8125rem; }
+.tabs { display: flex; flex-wrap: wrap; gap: 4px; }
+.tabs a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px;
+  color: var(--muted); text-decoration: none; font-weight: 500; font-size: 0.9375rem;
+  border-bottom: 2px solid transparent;
+}
+.tabs a:hover { color: var(--fg); }
+.tabs a[aria-current="page"] { color: var(--fg); border-bottom-color: var(--accent); }
+
+main { padding-block: 40px 0; }
+
+/* Tipografia */
+.eyebrow {
+  margin: 0 0 12px; font: 500 0.75rem/1.2 var(--font-mono);
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
+}
+h1 {
+  margin: 0 0 16px; font: 700 clamp(2rem, 5vw, 3rem)/1.08 var(--font-display);
+  letter-spacing: -0.02em; text-wrap: balance;
+}
+h2 { margin: 0 0 12px; font: 600 1.25rem/1.3 var(--font-display); text-wrap: balance; }
+.lede { max-width: 56ch; margin: 0 0 32px; font-size: 1.125rem; color: var(--muted); }
+
+/* Comandos (vista inicial) */
+.cmds { list-style: none; margin: 0 0 44px; padding: 0; border-top: 1px solid var(--line); }
+.cmds li {
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px 20px;
+  padding: 18px 0; border-bottom: 1px solid var(--line);
+}
+.cmds p { margin: 0; min-width: 0; }
+.cmd { font: 500 1rem/1.4 var(--font-mono); color: var(--accent); }
+.who { display: flex; align-items: center; gap: 8px; font-size: 0.875rem; color: var(--muted); }
+.who::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex: none; }
+.who.open::before { background: var(--leaf); }
+.sample { display: block; margin-top: 6px; font: 400 0.8125rem/1.4 var(--font-mono); color: var(--muted); }
+@media (min-width: 720px) {
+  .cmds li { grid-template-columns: 130px 200px minmax(0, 1fr); align-items: baseline; }
+}
+.docs { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+.docs a {
+  display: block; padding: 20px; background: var(--surface); border: 1px solid var(--line);
+  border-radius: 10px; color: var(--fg); text-decoration: none; min-width: 0;
+}
+.docs a:hover { border-color: var(--accent); }
+.docs strong { display: block; margin-bottom: 6px; font: 600 1.0625rem/1.3 var(--font-display); }
+.docs span { display: block; color: var(--muted); font-size: 0.9375rem; }
+.docs em { display: block; margin-top: 12px; font-style: normal; font-weight: 500; font-size: 0.875rem; color: var(--accent); }
+
+/* Documentos */
+.doc { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
+.toc { align-self: start; }
+.toc summary {
+  display: flex; align-items: center; min-height: 44px; cursor: pointer;
+  font: 500 0.75rem/1.2 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
+}
+.toc summary::after { content: "+"; margin-left: 8px; color: var(--accent); font-size: 1rem; }
+.toc details[open] summary::after { content: "−"; }
+.toc ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 2px; border-left: 1px solid var(--line); }
+.toc a { display: block; padding: 6px 12px; color: var(--muted); text-decoration: none; font-size: 0.9rem; line-height: 1.35; }
+.toc a:hover { color: var(--fg); }
+@media (min-width: 900px) {
+  .doc { grid-template-columns: 230px minmax(0, 1fr); gap: 56px; }
+  .toc { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 24px); }
+  .toc summary::after { display: none; }
+}
+.prose { max-width: 68ch; min-width: 0; overflow-wrap: anywhere; }
+.prose p, .prose ul { margin: 0 0 14px; }
+.prose ul { padding-left: 1.25em; }
+.prose li { margin-bottom: 6px; }
+.cl { margin-top: 36px; scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 16px); }
+.cl h2 { display: flex; align-items: baseline; gap: 12px; }
+.n { min-width: 1.6em; font: 500 0.875rem/1 var(--font-mono); color: var(--accent); }
+.summary {
+  margin: 0 0 8px; padding: 18px 20px; background: var(--surface-2);
+  border: 1px solid var(--line); border-radius: 10px;
+}
+.summary h2 { margin-bottom: 8px; font-size: 1rem; }
+.summary ul { margin: 0; }
+.k { padding: 1px 4px; font: 400 0.9em var(--font-mono); background: var(--surface-2); border-radius: 4px; }
+.campo {
+  padding: 0 0.35em; background: var(--mark-bg); color: var(--mark-fg); font-weight: 500; border-radius: 4px;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+.contato { margin: 0; padding: 0; list-style: none; }
+
+footer {
+  max-width: 68ch; margin-top: 64px; padding-top: 20px;
+  border-top: 1px solid var(--line); color: var(--muted); font-size: 0.8125rem;
+}
+
+/* Vistas: sem JavaScript, as três aparecem empilhadas */
+html.js main > section[data-view-section] { display: none; }
+html.js[data-view="inicio"] #v-inicio,
+html.js[data-view="termos"] #v-termos,
+html.js[data-view="privacidade"] #v-privacidade { display: block; }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#inicio" data-view-link="inicio">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg>
+      <b>Ponkan</b>
+      <small>bot para Discord</small>
+    </a>
+    <nav class="tabs" aria-label="Páginas">
+      <a href="#inicio" data-view-link="inicio">Início</a>
+      <a href="#termos" data-view-link="termos">Termos de uso</a>
+      <a href="#privacidade" data-view-link="privacidade">Privacidade</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ============ INÍCIO ============ -->
+    <section id="v-inicio" data-view-section>
+      <p class="eyebrow">Bot para Discord</p>
+      <h1>Ponkan</h1>
+      <p class="lede">O Ponkan liga e desliga o computador do servidor de Minecraft da comunidade. Quem tem permissão usa um comando no Discord e o bot cuida do resto.</p>
+
+      <h2>Os três comandos</h2>
+      <ul class="cmds">
+        <li>
+          <span class="cmd">/ligar</span>
+          <span class="who">Só quem tem permissão</span>
+          <p>Liga o computador do servidor e avisa quando ele responder.
+            <span class="sample">Resposta: PC ligado ✅</span></p>
+        </li>
+        <li>
+          <span class="cmd">/desligar</span>
+          <span class="who">Só quem tem permissão</span>
+          <p>Para o servidor de Minecraft, espera o mundo ser salvo e desliga o computador.
+            <span class="sample">Resposta: PC desligado ✅</span></p>
+        </li>
+        <li>
+          <span class="cmd">/status</span>
+          <span class="who open">Qualquer membro</span>
+          <p>Mostra se o computador do servidor está ligado.
+            <span class="sample">Resposta: O PC do servidor está ligado ✅</span></p>
+        </li>
+      </ul>
+
+      <h2>Antes de usar</h2>
+      <div class="docs">
+        <a href="#termos" data-view-link="termos">
+          <strong>Termos de uso</strong>
+          <span>Regras para usar o bot, cuidados com o /desligar e limites de responsabilidade.</span>
+          <em>Ler os termos →</em>
+        </a>
+        <a href="#privacidade" data-view-link="privacidade">
+          <strong>Política de privacidade</strong>
+          <span>Quais dados o bot usa, para que servem e quais são os seus direitos.</span>
+          <em>Ler a política →</em>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============ TERMOS ============ -->
+    <section id="v-termos" data-view-section>
+      <div class="doc">
+        <aside class="toc">
+          <details>
+            <summary>Nesta página</summary>
+            <ol>
+              <li><a href="#t1" data-goto="t1">O que é o Ponkan</a></li>
+              <li><a href="#t2" data-goto="t2">Quem pode usar</a></li>
+              <li><a href="#t3" data-goto="t3">Regras de uso</a></li>
+              <li><a href="#t4" data-goto="t4">Cuidados com o /desligar</a></li>
+              <li><a href="#t5" data-goto="t5">Disponibilidade</a></li>
+              <li><a href="#t6" data-goto="t6">Sem garantias</a></li>
+              <li><a href="#t7" data-goto="t7">Suspensão de acesso</a></li>
+              <li><a href="#t8" data-goto="t8">Privacidade</a></li>
+              <li><a href="#t9" data-goto="t9">Marcas e propriedade</a></li>
+              <li><a href="#t10" data-goto="t10">Mudanças nos termos</a></li>
+              <li><a href="#t11" data-goto="t11">Lei aplicável e foro</a></li>
+              <li><a href="#t12" data-goto="t12">Contato</a></li>
+            </ol>
+          </details>
+        </aside>
+
+        <article class="prose">
+          <p class="eyebrow">Termos de uso · atualizados em <span class="campo" data-campo="data">[DATA]</span></p>
+          <h1>Termos de uso do Ponkan</h1>
+          <p class="lede">Estas regras valem para todo mundo que usa o Ponkan. Ao usar qualquer comando do bot, você concorda com elas.</p>
+
+          <div class="summary">
+            <h2>Em resumo</h2>
+            <ul>
+              <li><span class="k">/ligar</span> e <span class="k">/desligar</span> são só para quem recebeu permissão. <span class="k">/status</span> é para todos os membros.</li>
+              <li><span class="k">/desligar</span> derruba o servidor de Minecraft e desliga o computador. Avise quem está jogando antes.</li>
+              <li>O bot é oferecido sem garantia e pode ficar fora do ar.</li>
+              <li>Não tente burlar as permissões nem atacar o bot ou o computador do servidor.</li>
+            </ul>
+          </div>
+
+          <section class="cl" id="t1">
+            <h2><span class="n">1</span><span>O que é o Ponkan</span></h2>
+            <p>O Ponkan é um bot do Discord mantido por <span class="campo" data-campo="nome">[SEU NOME]</span>, a quem estes termos chamam de “operador”. Ele liga o computador do servidor de Minecraft da comunidade por Wake-on-LAN e o desliga por uma conexão SSH, depois de mandar o servidor de Minecraft parar.</p>
+          </section>
+
+          <section class="cl" id="t2">
+            <h2><span class="n">2</span><span>Quem pode usar</span></h2>
+            <ul>
+              <li>Qualquer membro do servidor onde o bot foi adicionado pode usar <span class="k">/status</span>.</li>
+              <li><span class="k">/ligar</span> e <span class="k">/desligar</span> funcionam só para as pessoas e os cargos que o operador autorizou. Quem não tem permissão recebe um aviso e nada acontece.</li>
+              <li>Você também precisa cumprir os <a href="https://discord.com/terms" target="_blank" rel="noopener">Termos de Serviço</a> e as <a href="https://discord.com/guidelines" target="_blank" rel="noopener">Diretrizes da Comunidade</a> do Discord.</li>
+            </ul>
+          </section>
+
+          <section class="cl" id="t3">
+            <h2><span class="n">3</span><span>Regras de uso</span></h2>
+            <p>Ao usar o Ponkan, você concorda em não:</p>
+            <ul>
+              <li>tentar usar comandos restritos sem autorização ou contornar a verificação de permissão;</li>
+              <li>enviar comandos em excesso para atrapalhar o bot ou a comunidade;</li>
+              <li>tentar acessar o bot, o computador do servidor ou a rede do operador por outros meios;</li>
+              <li>explorar falhas de segurança. Se encontrar uma, avise o operador;</li>
+              <li>usar o bot para qualquer fim ilegal ou que prejudique outras pessoas.</li>
+            </ul>
+          </section>
+
+          <section class="cl" id="t4">
+            <h2><span class="n">4</span><span>Cuidados com o /desligar</span></h2>
+            <p>O <span class="k">/desligar</span> encerra o servidor de Minecraft e desliga o computador. Todo mundo que estiver jogando é desconectado, e o servidor só volta quando alguém autorizado usar <span class="k">/ligar</span>.</p>
+            <p>Antes de desligar o computador, o bot manda o servidor de Minecraft parar e espera ele fechar para o mundo ser salvo. Se o servidor não fechar, o computador não é desligado. Mesmo assim, avise quem está jogando antes de usar o comando.</p>
+            <p>Quem administra o servidor de Minecraft deve manter backups do mundo, porque o Ponkan não faz backups. Quem usa o <span class="k">/desligar</span> é responsável por esse uso.</p>
+          </section>
+
+          <section class="cl" id="t5">
+            <h2><span class="n">5</span><span>Disponibilidade</span></h2>
+            <p>O Ponkan roda em um computador comum e depende de energia, internet, do Discord e do hardware. Ele pode ficar fora do ar, falhar ao ligar o computador (o Wake-on-LAN nem sempre funciona) ou mudar sem aviso. O operador pode alterar, limitar ou encerrar o bot a qualquer momento.</p>
+          </section>
+
+          <section class="cl" id="t6">
+            <h2><span class="n">6</span><span>Sem garantias e limite de responsabilidade</span></h2>
+            <p>O Ponkan é oferecido gratuitamente, no estado em que está, sem garantia de funcionamento contínuo ou livre de erros. Na medida permitida pela lei, o operador não responde por perdas causadas pelo uso ou pela falta de uso do bot, como desconexões, perda de progresso ou de dados do mundo de Minecraft e tempo em que o servidor ficou indisponível.</p>
+          </section>
+
+          <section class="cl" id="t7">
+            <h2><span class="n">7</span><span>Suspensão de acesso</span></h2>
+            <p>O operador pode retirar a sua permissão de usar <span class="k">/ligar</span> e <span class="k">/desligar</span>, ou impedir o uso do bot, se você descumprir estes termos ou colocar o servidor em risco.</p>
+          </section>
+
+          <section class="cl" id="t8">
+            <h2><span class="n">8</span><span>Privacidade</span></h2>
+            <p>O tratamento de dados está descrito na <a href="#privacidade" data-view-link="privacidade">política de privacidade</a>.</p>
+          </section>
+
+          <section class="cl" id="t9">
+            <h2><span class="n">9</span><span>Marcas e propriedade</span></h2>
+            <p>O Ponkan e o seu código pertencem a <span class="campo" data-campo="nome">[SEU NOME]</span>. Discord é marca da Discord, Inc. Minecraft é marca da Mojang AB e da Microsoft. O Ponkan é um projeto independente, sem vínculo, aprovação ou patrocínio dessas empresas.</p>
+          </section>
+
+          <section class="cl" id="t10">
+            <h2><span class="n">10</span><span>Mudanças nos termos</span></h2>
+            <p>Estes termos podem mudar. A data no topo mostra a última atualização, e mudanças relevantes serão avisadas no servidor. Continuar usando o bot depois da mudança significa que você aceita a nova versão.</p>
+          </section>
+
+          <section class="cl" id="t11">
+            <h2><span class="n">11</span><span>Lei aplicável e foro</span></h2>
+            <p>Estes termos seguem as leis do Brasil. Para resolver dúvidas sobre eles, fica eleito o foro da comarca de <span class="campo" data-campo="cidade">[SUA CIDADE/UF]</span>, sem prejudicar o foro previsto em lei para consumidores.</p>
+          </section>
+
+          <section class="cl" id="t12">
+            <h2><span class="n">12</span><span>Contato</span></h2>
+            <ul class="contato">
+              <li><span class="campo" data-campo="nome">[SEU NOME]</span></li>
+              <li>E-mail: <span class="campo" data-campo="email">[SEU E-MAIL]</span></li>
+              <li>Discord: <span class="campo" data-campo="discord">[SEU USUÁRIO NO DISCORD]</span></li>
+            </ul>
+          </section>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ PRIVACIDADE ============ -->
+    <section id="v-privacidade" data-view-section>
+      <div class="doc">
+        <aside class="toc">
+          <details>
+            <summary>Nesta página</summary>
+            <ol>
+              <li><a href="#p1" data-goto="p1">Quem é o responsável</a></li>
+              <li><a href="#p2" data-goto="p2">Dados que o bot recebe</a></li>
+              <li><a href="#p3" data-goto="p3">O que o bot não coleta</a></li>
+              <li><a href="#p4" data-goto="p4">Para que os dados são usados</a></li>
+              <li><a href="#p5" data-goto="p5">Armazenamento e prazo</a></li>
+              <li><a href="#p6" data-goto="p6">Compartilhamento</a></li>
+              <li><a href="#p7" data-goto="p7">Segurança</a></li>
+              <li><a href="#p8" data-goto="p8">Seus direitos</a></li>
+              <li><a href="#p9" data-goto="p9">Crianças e adolescentes</a></li>
+              <li><a href="#p10" data-goto="p10">Mudanças nesta política</a></li>
+              <li><a href="#p11" data-goto="p11">Contato</a></li>
+            </ol>
+          </details>
+        </aside>
+
+        <article class="prose">
+          <p class="eyebrow">Política de privacidade · atualizada em <span class="campo" data-campo="data">[DATA]</span></p>
+          <h1>Política de privacidade do Ponkan</h1>
+          <p class="lede">Esta página explica quais dados o Ponkan usa quando você interage com ele no Discord, para que serve cada um e quais são os seus direitos.</p>
+
+          <div class="summary">
+            <h2>Em resumo</h2>
+            <ul>
+              <li>O Ponkan usa o seu ID de usuário e os seus cargos no servidor apenas para conferir se você pode usar <span class="k">/ligar</span> e <span class="k">/desligar</span>.</li>
+              <li>O bot não lê as suas conversas nem as suas mensagens diretas.</li>
+              <li>Não existe banco de dados nem histórico de quem usou cada comando.</li>
+              <li>Nenhum dado é vendido ou repassado a terceiros.</li>
+            </ul>
+          </div>
+
+          <section class="cl" id="p1">
+            <h2><span class="n">1</span><span>Quem é o responsável</span></h2>
+            <p>O Ponkan é mantido por <span class="campo" data-campo="nome">[SEU NOME]</span>, que decide como os dados são tratados e responde por isso como controlador, nos termos da Lei Geral de Proteção de Dados (LGPD, Lei nº 13.709/2018). Para falar sobre privacidade, use o contato indicado no fim desta página.</p>
+          </section>
+
+          <section class="cl" id="p2">
+            <h2><span class="n">2</span><span>Dados que o bot recebe</span></h2>
+            <p>Quando você usa <span class="k">/ligar</span>, <span class="k">/desligar</span> ou <span class="k">/status</span>, o Discord entrega ao bot as informações do comando:</p>
+            <ul>
+              <li>o seu ID de usuário;</li>
+              <li>os IDs dos cargos que você tem no servidor;</li>
+              <li>o ID do servidor e do canal onde você usou o comando;</li>
+              <li>o comando em si.</li>
+            </ul>
+            <p>O Discord também inclui o seu nome de usuário e o seu avatar nesse pacote. O Ponkan não usa nem guarda essas duas informações. Do que recebe, o bot consulta só o ID de usuário e os cargos, para decidir se um comando restrito pode ser executado.</p>
+          </section>
+
+          <section class="cl" id="p3">
+            <h2><span class="n">3</span><span>O que o bot não coleta</span></h2>
+            <ul>
+              <li>O conteúdo das mensagens do chat. O bot não pede ao Discord a permissão de ler mensagens e só reage a comandos de barra.</li>
+              <li>Mensagens diretas.</li>
+              <li>E-mail, telefone, endereço, localização, dados de pagamento ou documentos.</li>
+              <li>Informações do seu computador ou da sua rede.</li>
+            </ul>
+          </section>
+
+          <section class="cl" id="p4">
+            <h2><span class="n">4</span><span>Para que os dados são usados</span></h2>
+            <p>Os dados servem para verificar se quem pediu tem permissão para ligar ou desligar o computador do servidor, responder ao comando e manter o bot funcionando. A base legal é o legítimo interesse do operador em proteger o computador contra uso não autorizado (LGPD, art. 7º, IX). Os dados não são usados para publicidade, perfis de comportamento ou qualquer outro fim.</p>
+          </section>
+
+          <section class="cl" id="p5">
+            <h2><span class="n">5</span><span>Armazenamento e prazo</span></h2>
+            <p>O Ponkan não tem banco de dados e não guarda histórico de comandos nem de quem os usou. As informações de um comando ficam na memória do bot só enquanto ele responde e são descartadas em seguida.</p>
+            <p>O computador onde o bot roda guarda registros técnicos do sistema, como horários de inicialização e mensagens de erro. Esses registros servem só para manutenção, não incluem o histórico de comandos e são apagados automaticamente com o tempo.</p>
+            <p>As mensagens que o bot publica no canal, como “PC ligado”, ficam no Discord e seguem as regras e os prazos da plataforma.</p>
+          </section>
+
+          <section class="cl" id="p6">
+            <h2><span class="n">6</span><span>Compartilhamento</span></h2>
+            <p>Não vendemos, alugamos nem repassamos dados a terceiros. O bot funciona dentro do Discord, que trata os dados da sua conta conforme a <a href="https://discord.com/privacy" target="_blank" rel="noopener">política de privacidade do Discord</a>, e isso pode incluir processamento fora do Brasil. O Ponkan roda em um computador do próprio operador, sem serviço de hospedagem de terceiros.</p>
+          </section>
+
+          <section class="cl" id="p7">
+            <h2><span class="n">7</span><span>Segurança</span></h2>
+            <p>O token do bot e as chaves de acesso ao computador do servidor ficam guardados com acesso restrito ao operador. A conexão usada para desligar o computador é protegida por chave SSH. Nenhum sistema é totalmente seguro. Se ocorrer um incidente que possa trazer risco relevante aos seus dados, avisaremos a comunidade e a Autoridade Nacional de Proteção de Dados (ANPD), como a lei exige.</p>
+          </section>
+
+          <section class="cl" id="p8">
+            <h2><span class="n">8</span><span>Seus direitos</span></h2>
+            <p>A LGPD (art. 18) garante a você, entre outros direitos, confirmar se tratamos os seus dados, acessá-los, corrigi-los, pedir a eliminação ou a anonimização, saber com quem os compartilhamos e revogar um consentimento quando ele existir. Você também pode apresentar reclamação à ANPD.</p>
+            <p>Como o Ponkan não guarda os seus dados, quase sempre não há o que acessar ou apagar aqui. Mesmo assim, você pode fazer qualquer pedido pelo contato abaixo e vamos responder. Os dados da sua conta no Discord são gerenciados por você, no próprio Discord.</p>
+          </section>
+
+          <section class="cl" id="p9">
+            <h2><span class="n">9</span><span>Crianças e adolescentes</span></h2>
+            <p>Para usar o Discord é preciso ter a idade mínima exigida pela plataforma, e o Ponkan segue a mesma regra. O bot não é direcionado a crianças e não coleta dados de forma intencional além dos descritos aqui. Responsáveis que queiram tirar dúvidas podem usar o contato abaixo.</p>
+          </section>
+
+          <section class="cl" id="p10">
+            <h2><span class="n">10</span><span>Mudanças nesta política</span></h2>
+            <p>Se o bot passar a tratar dados de outra forma, por exemplo guardando um histórico de comandos, esta página será atualizada antes e a data no topo mudará. Mudanças relevantes serão avisadas no servidor onde o bot está.</p>
+          </section>
+
+          <section class="cl" id="p11">
+            <h2><span class="n">11</span><span>Contato</span></h2>
+            <ul class="contato">
+              <li><span class="campo" data-campo="nome">[SEU NOME]</span></li>
+              <li>E-mail: <span class="campo" data-campo="email">[SEU E-MAIL]</span></li>
+              <li>Discord: <span class="campo" data-campo="discord">[SEU USUÁRIO NO DISCORD]</span></li>
+            </ul>
+          </section>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Ponkan é um projeto independente. Discord é marca da Discord, Inc. Minecraft é marca da Mojang AB e da Microsoft. Não há vínculo nem patrocínio dessas empresas.
+  </footer>
+</div>
+
+<script>
+(function () {
+  // Preencha aqui. Campo vazio mantém o marcador amarelo na página.
+  var CONFIG = {
+    nome: "denki",      // seu nome ou apelido público
+    email: "denkidev@gmail.com",     // e-mail de contato
+    discord: "@denkkix",   // seu usuário no Discord
+    cidade: "Jequié/BA",    // cidade/UF do foro, ex.: São Paulo/SP
+    data: "24 de novembro de 2026"
+  };
+
+  var root = document.documentElement;
+  root.classList.add("js");
+  root.lang = "pt-BR";
+
+  document.querySelectorAll("[data-campo]").forEach(function (el) {
+    var v = CONFIG[el.getAttribute("data-campo")];
+    if (v) { el.textContent = v; el.classList.remove("campo"); }
+  });
+
+  var smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var wide = window.matchMedia("(min-width: 900px)");
+  function syncToc() {
+    document.querySelectorAll(".toc details").forEach(function (d) { d.open = wide.matches; });
+  }
+  syncToc();
+  if (wide.addEventListener) wide.addEventListener("change", syncToc); else wide.addListener(syncToc);
+
+  var VIEWS = ["inicio", "termos", "privacidade"];
+  function route(first) {
+    var h = (location.hash || "").slice(1);
+    var v = VIEWS.indexOf(h) > -1 ? h : "inicio";
+    root.setAttribute("data-view", v);
+    document.querySelectorAll(".tabs a").forEach(function (a) {
+      if (a.getAttribute("data-view-link") === v) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    });
+    if (!first) window.scrollTo(0, 0);
+  }
+  window.addEventListener("hashchange", function () { route(false); });
+  route(true);
+
+  // Índice: rola até a cláusula sem mexer no hash, que escolhe a vista
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest ? e.target.closest("a[data-goto]") : null;
+    if (!a) return;
+    var target = document.getElementById(a.getAttribute("data-goto"));
+    if (!target) return;
+    e.preventDefault();
+    if (!wide.matches) { var d = a.closest("details"); if (d) d.open = false; }
+    target.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" });
+  });
+})();
+</script>
+
+</body>
+</html>
